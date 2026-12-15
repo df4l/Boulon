@@ -12,4 +12,11 @@ Règles :
 - on cite la source de chaque information : blender-xray, observation de fichiers, analyse
   d'un binaire.
 
-Les spécifications arriveront à partir du jalon J1.
+## Spécifications
+
+| Fichier | Format |
+|---------|--------|
+| [chunks.md](chunks.md) | structure en chunks commune à tous les fichiers, compression LZHUF |
+| [object.md](object.md) | objets de l'éditeur (`.object`) |
+| [scene.md](scene.md) | scènes de l'éditeur (`.level` et `.part`), transformation des objets |
+| [level.md](level.md) | niveaux compilés (`level`, `level.geom`), visuels OGF |

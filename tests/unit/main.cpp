@@ -1,3 +1,5 @@
+#include <exception>
+
 #include "test_framework.hpp"
 
 int main() {
@@ -6,7 +8,12 @@ int main() {
 	int failed_cases = 0;
 	for (const Case &c : registry()) {
 		const int before = failures();
-		c.run();
+		try {
+			c.run();
+		} catch (const std::exception &e) {
+			++failures();
+			std::fprintf(stderr, "  ÉCHEC : exception inattendue : %s\n", e.what());
+		}
 		const bool ok = failures() == before;
 		failed_cases += ok ? 0 : 1;
 		std::printf("[%s] %s\n", ok ? " OK " : "FAIL", c.name);

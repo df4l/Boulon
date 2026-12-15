@@ -4,6 +4,7 @@
 //
 //   BOULON_TEST(nom) { BOULON_CHECK(condition); }
 
+#include <cmath>
 #include <cstdio>
 #include <vector>
 
@@ -45,3 +46,18 @@ inline void check(bool ok, const char *expr, const char *file, int line) {
 	static void boulon_test_##name()
 
 #define BOULON_CHECK(expr) ::boulon::test::check(static_cast<bool>(expr), #expr, __FILE__, __LINE__)
+
+// Vérifie que l'expression lève une exception du type donné.
+#define BOULON_CHECK_THROWS(expr, type)                                                          \
+	do {                                                                                         \
+		bool boulon_thrown = false;                                                              \
+		try {                                                                                    \
+			(void)(expr);                                                                        \
+		} catch (const type &) {                                                                 \
+			boulon_thrown = true;                                                                \
+		}                                                                                        \
+		::boulon::test::check(boulon_thrown, #expr " lève " #type, __FILE__, __LINE__);          \
+	} while (false)
+
+// Comparaison de flottants à une tolérance près.
+#define BOULON_CHECK_NEAR(a, b, eps) BOULON_CHECK(std::fabs(static_cast<double>(a) - static_cast<double>(b)) <= (eps))

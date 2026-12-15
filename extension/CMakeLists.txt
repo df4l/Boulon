@@ -8,6 +8,8 @@ target_sources(
         src/godot/boulon_api.hpp
         src/godot/register_types.cpp
         src/godot/register_types.hpp
+        src/godot/xray_importer.cpp
+        src/godot/xray_importer.hpp
 )
 
 target_include_directories(boulon PRIVATE src)

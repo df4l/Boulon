@@ -6,6 +6,7 @@
 #include <godot_cpp/godot.hpp>
 
 #include "godot/boulon_api.hpp"
+#include "godot/xray_importer.hpp"
 
 using namespace godot;
 
@@ -15,6 +16,7 @@ void initialize_boulon_module(ModuleInitializationLevel p_level) {
 	}
 
 	GDREGISTER_ABSTRACT_CLASS(boulon::BoulonAPI);
+	GDREGISTER_CLASS(boulon::XRayImporter);
 }
 
 void uninitialize_boulon_module(ModuleInitializationLevel p_level) {

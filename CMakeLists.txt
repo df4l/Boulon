@@ -17,6 +17,9 @@ option(BOULON_BUILD_EXTENSION "Compiler la GDExtension (nécessite godot-cpp)" O
 # Le code sans dépendance à Godot : formats, compilateurs, outils en ligne de commande.
 add_subdirectory(extension/src/core)
 
+# Outils en ligne de commande (exploration des formats, futurs compilateurs).
+add_subdirectory(cli)
+
 if(BOULON_BUILD_EXTENSION)
     # API de Godot 4.7, la version de l'éditeur que l'on cible.
     set(GODOTCPP_API_VERSION "4.7" CACHE STRING "Version de l'API GDExtension")
@@ -31,4 +34,5 @@ endif()
 if(BOULON_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests/unit)
+    add_subdirectory(tests/local)
 endif()

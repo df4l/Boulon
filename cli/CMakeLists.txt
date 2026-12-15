@@ -1,0 +1,12 @@
+# Outils en ligne de commande, sans Godot.
+foreach(tool boulon-dump boulon-info)
+    string(REPLACE "-" "_" source ${tool})
+    add_executable(${tool} ${source}.cpp)
+    target_link_libraries(${tool} PRIVATE boulon-core)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(${tool} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    if(MINGW)
+        target_link_options(${tool} PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+endforeach()

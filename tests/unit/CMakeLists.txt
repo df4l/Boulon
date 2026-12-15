@@ -1,5 +1,14 @@
 # Tests unitaires de boulon-core. Ils n'ont besoin ni de Godot ni de fichiers du jeu.
-add_executable(boulon-unit-tests main.cpp test_coords.cpp test_version.cpp test_framework.hpp)
+add_executable(
+    boulon-unit-tests
+    main.cpp
+    test_coords.cpp
+    test_formats.cpp
+    test_io.cpp
+    test_version.cpp
+    fixtures.hpp
+    test_framework.hpp
+)
 target_link_libraries(boulon-unit-tests PRIVATE boulon-core)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
