@@ -106,8 +106,8 @@ jobs:
           zip="Godot_v${GODOT_VERSION}_win64.exe.zip"
           curl -fsSL -o "$zip" "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${zip}"
           echo "${GODOT_WIN64_SHA512}  ${zip}" | sha512sum -c -
-          mkdir -p "$RUNNER_TEMP/godot"
-          unzip -q "$zip" -d "$RUNNER_TEMP/godot"
+          # unzip n'existe pas sur les runners Windows ; 7-Zip, si.
+          7z x -y -bso0 -o"$RUNNER_TEMP/godot" "$zip"
           # L'exécutable « _console » écrit sur la sortie standard, l'autre non.
           echo "GODOT=$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_win64_console.exe" >> "$GITHUB_ENV"
 
