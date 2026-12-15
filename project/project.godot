@@ -1,0 +1,9 @@
+; Projet Godot de développement et de démonstration de Boulon.
+
+config_version=5
+
+[application]
+
+config/name="Boulon"
+config/description="Éditeur de niveaux pour le moteur X-Ray, sous Godot 4"
+config/features=PackedStringArray("4.7")

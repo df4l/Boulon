@@ -1,0 +1,21 @@
+# Compilation
+/build/
+/project/addons/boulon/bin/
+
+# Godot
+.godot/
+
+# Fichiers du jeu ou du SDK : on ne les versionne jamais (voir README).
+*.db
+*.db?
+*.xdb*
+*.ogf
+*.object
+*.level
+/tests/data/
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+compile_commands.json

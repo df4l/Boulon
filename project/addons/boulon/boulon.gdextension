@@ -1,0 +1,13 @@
+[configuration]
+
+entry_symbol = "boulon_library_init"
+compatibility_minimum = "4.7"
+
+[libraries]
+
+linux.editor.x86_64 = "res://addons/boulon/bin/libboulon.linux.editor.x86_64.so"
+linux.debug.x86_64 = "res://addons/boulon/bin/libboulon.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://addons/boulon/bin/libboulon.linux.template_release.x86_64.so"
+windows.editor.x86_64 = "res://addons/boulon/bin/libboulon.windows.editor.x86_64.dll"
+windows.debug.x86_64 = "res://addons/boulon/bin/libboulon.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://addons/boulon/bin/libboulon.windows.template_release.x86_64.dll"
